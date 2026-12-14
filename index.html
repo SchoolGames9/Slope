@@ -1,68 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<!-- Adsense -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8024356722027062"
-     crossorigin="anonymous"></script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VKK1BVCT2G"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slope Game</title>
 
-  gtag('config', 'G-VKK1BVCT2G');
-</script>
-    <link rel="stylesheet" href="TemplateData/style.css">
-    <script src="TemplateData/UnityProgress.js"></script>
-    <script src="TemplateData/unityloader41.js"></script>
-    <script>
-        var gameInstance = UnityLoader.instantiate("gameContainer", "Build/slope.json", { onProgress: UnityProgress, Module: { onRuntimeInitialized: function() { UnityProgress(gameInstance, "complete") } } });
-    </script>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2541434264715219"
-     crossorigin="anonymous"></script>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2541434264715219"
-     crossorigin="anonymous"></script>
-    <style>
-        .alert {
-          padding: 20px;
-          background-color: #0096FF;
-          color: white;
-        }
+  <!-- Adsense -->
+  <script async src="https://googlesyndication.com" crossorigin="anonymous"></script>
 
-        .closebtn {
-          margin-left: 15px;
-          color: white;
-          p {text-align: center;}  
-          font-weight: bold;
-          float: right;
-          font-size: 22px;
-          line-height: 20px;
-          cursor: pointer;
-          transition: 0.3s;
-        }
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://googletagmanager.com"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VKK1BVCT2G');
+  </script>
 
-        .closebtn:hover {
-          color: black;
-        }
-    </style>
+  <!-- Unity Slope Loader -->
+  <link rel="stylesheet" href="TemplateData/style.css">
+  <script src="TemplateData/UnityProgress.js"></script>
+  <script src="TemplateData/unityloader41.js"></script>
+  <script>
+    var gameInstance = UnityLoader.instantiate("gameContainer", "Build/slope.json", {
+      onProgress: UnityProgress,
+      Module: { onRuntimeInitialized: function() { UnityProgress(gameInstance, "complete") } }
+    });
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      overflow: hidden;
+      background-color: #000;
+    }
+
+    /* --- SITE ALERT BANNER --- */
+    .alert {
+      padding: 16px 20px;
+      background-color: #0096FF;
+      color: white;
+      position: relative;
+      z-index: 10;
+    }
+
+    .alert a {
+      color: #fff;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    .closebtn {
+      margin-left: 15px;
+      color: white;
+      font-weight: bold;
+      float: right;
+      font-size: 22px;
+      line-height: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .closebtn:hover {
+      color: black;
+    }
+
+    /* --- FLOATING ADMIN TRIGGER --- */
+    #admin-trigger {
+      position: fixed;
+      bottom: 12px;
+      right: 12px;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.85);
+      color: #94a3b8;
+      border: 1px solid #334155;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    #admin-trigger:hover {
+      color: #fff;
+      border-color: #3b82f6;
+    }
+
+    /* --- MAINTENANCE OVERLAY --- */
+    #maintenance-screen {
+      position: fixed;
+      inset: 0;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 40;
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* --- ADMIN MODAL / PANEL OVERLAY --- */
+    .hidden {
+      display: none !important;
+    }
+
+    #admin-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.92);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f8fafc;
+    }
+
+    /* Login Card */
+    .login-card {
+      background: #1e293b;
+      padding: 2.2rem;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 380px;
+      border: 1px solid #334155;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      color: #fff;
+    }
+
+    .login-card h2 {
+      margin: 0 0 0.4rem 0;
+      font-size: 1.4rem;
+    }
+
+    .login-card p {
+      color: #94a3b8;
+      font-size: 0.875rem;
+      margin: 0 0 1.5rem 0;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 0.4rem;
+      color: #94a3b8;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="password"] {
+      width: 100%;
+      padding: 0.7rem;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.95rem;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #3b82f6;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.75rem;
+      border: none;
+      border-radius: 8px;
+      background: #3b82f6;
+      color: white;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background: #2563eb;
+    }
+
+    .btn-danger {
+      background: #ef4444;
+      width: auto;
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    .btn-secondary {
+      background: #334155;
+      width: auto;
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    .error-msg {
+      color: #ef4444;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    /* Dashboard Container */
+    #dashboard-container {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      width: 95%;
+      max-width: 900px;
+      height: 80vh;
+      display: flex;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    .sidebar {
+      width: 220px;
+      background: #1e293b;
+      border-right: 1px solid #334155;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sidebar h2 {
+      font-size: 1.2rem;
+      color: #3b82f6;
+      margin: 0 0 1.5rem 0;
+    }
+
+    .nav-item {
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #94a3b8;
+      margin-bottom: 0.4rem;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      background: #334155;
+      color: #fff;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 1.75rem;
+      overflow-y: auto;
+    }
+
+    .dash-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #334155;
+    }
+
+    .dash-header h1 {
+      font-size: 1.4rem;
+      margin: 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: #1e293b;
+      padding: 1.25rem;
+      border-radius: 10px;
+      border: 1px solid #334155;
+    }
+
+    .stat-card h3 {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin: 0 0 0.4rem 0;
+    }
+
+    .stat-card .value {
+      font-size: 1.6rem;
+      font-weight: bold;
+    }
+
+    .panel-box {
+      background: #1e293b;
+      padding: 1.5rem;
+      border-radius: 10px;
+      border: 1px solid #334155;
+    }
+
+    .panel-box h3 {
+      margin: 0 0 1rem 0;
+      font-size: 1.1rem;
+    }
+
+    .toast {
+      margin-top: 0.8rem;
+      color: #4ade80;
+      font-size: 0.875rem;
+    }
+  </style>
 </head>
+<body>
 
-<!--- 
-Want to run or host yourself? Check out the source? 
-https://github.com/cgolden15/Slope-Game/ 
+  <!-- TOP ANNOUNCEMENT BANNER -->
+  <div class="alert" id="site-banner">
+    <span class="closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+    <span id="site-banner-content">Want to play tetris? <a href="https://goldenn.dev">Click here!</a> New games coming soon!</span>
+  </div>
 
-Drop a star on the repo if you enjoy.
---->
+  <!-- MAINTENANCE MODE SCREEN -->
+  <div id="maintenance-screen" class="hidden">
+    <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">🚧 Site Under Maintenance</h1>
+    <p style="color: #94a3b8;">We're updating the game servers. Please check back shortly!</p>
+  </div>
 
-<body style="margin: 0; overflow: hidden;">
-    <div class="alert">
-        <span class="closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
-        Want to play tetris? <a href="https://goldenn.dev/tetris/">Click here!</a> New games coming soon!
+  <!-- UNITY GAME CONTAINER -->
+  <div class="webgl-content">
+    <div id="gameContainer" style="width: 100vw; height: 100vh; margin: 0;"></div>
+  </div>
+
+  <!-- FLOATING ADMIN BUTTON -->
+  <button id="admin-trigger" onclick="openAdmin()">⚙️ Admin</button>
+
+  <!-- ADMIN LOGIN & DASHBOARD OVERLAY -->
+  <div id="admin-overlay" class="hidden">
+
+    <!-- 1. LOGIN SCREEN -->
+    <div id="login-card" class="login-card">
+      <button class="modal-close" onclick="closeAdmin()">&times;</button>
+      <h2>Admin Login</h2>
+      <p>Sign in to manage your site.</p>
+      <div id="login-error" class="error-msg hidden">Invalid username or password.</div>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="admin" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn">Sign In</button>
+      </form>
     </div>
-    <div class="webgl-content">
-        <div id="gameContainer" style="width: 100%; height: 100%; margin: 0;"></div>
-    </div>
-    <!-- <a title="GDPR-compliant Web Analytics" href="https://clicky.com/101393847"><img alt="Clicky" src="//static.getclicky.com/media/links/badge.gif" border="0" /></a> -->
-    <script async src="//static.getclicky.com/101393847.js"></script>
-    <noscript><p><img alt="Clicky" width="1" height="1" src="//in.getclicky.com/101393847ns.gif" /></p></noscript>
-</body>
-<!-- Slope game by y8 games, not me.-->
+
+    <!-- 2. AUTHENTICATED DASHBOARD -->
+    <div id="dashboard-container" class="hidden">
+      <aside class="sidebar">
+        <div>
+          <h2>⚡ Site Admin</h2>
+          <div class="nav-item active" data-tab="overview">Overview</div>
+          <div class="nav-item" data-tab="banner">Alert Banner</div>
+          <div class="nav-item" data-tab="settings">Site Controls</div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <button class="btn btn-secondary" style="width: 100%;" onclick="closeAdmin()">Back to Game</button>
+          <button id="logout-btn" class="btn btn-danger" style="width: 100%;">Logout</button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <div class="dash-header">
+          <h1 id="page-title">Overview</h1>
+          <span style="color: #94a3b8; font-size: 0.85rem;">Logged in as <strong>admin</strong></span>
+        </div>
+
+        <!-- TAB: OVERVIEW -->
+        <div id="tab-overview" class="tab-content">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <h3>Active Players</h3>
+              <div class="value">1,284</div>
+            </div>
